@@ -1,0 +1,19 @@
+id = "razor"
+name = "Razor"
+description = "Razor/Blazor (.cshtml, .razor) support with syntax highlighting and LSP integration via Roslyn or csharp-ls. Provides code completion, diagnostics, and go-to-definition. Requires the HTML extension for full syntax highlighting."
+version = "0.1.0"
+schema_version = 1
+authors = ["Chris Whittle <chris@whittle.dev>"]
+repository = "https://github.com/cwhittl/zed-razor"
+
+[language_servers.roslyn]
+name = "Roslyn"
+languages = ["Razor"]
+
+[language_servers.csharp-ls]
+name = "csharp-ls"
+languages = ["Razor"]
+
+[grammars.razor]
+repository = "https://github.com/tris203/tree-sitter-razor"
+commit = "900f53dc6cc592f6e616adc2f732cb0f66fc9147"
