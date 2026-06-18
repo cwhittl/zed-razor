@@ -18,6 +18,22 @@
 (element "\"" @string)
 (element "=" @punctuation.delimiter)
 
+(script_element "<" @punctuation.bracket)
+(script_element ">" @punctuation.bracket)
+(script_element "</" @punctuation.bracket)
+(script_element "/>" @punctuation.bracket)
+(script_element "script" @tag)
+(script_element "\"" @string)
+(script_element "=" @punctuation.delimiter)
+
+(style_element "<" @punctuation.bracket)
+(style_element ">" @punctuation.bracket)
+(style_element "</" @punctuation.bracket)
+(style_element "/>" @punctuation.bracket)
+(style_element "style" @tag)
+(style_element "\"" @string)
+(style_element "=" @punctuation.delimiter)
+
 ; ---------------------------------------------------------------------------
 ; Razor directives
 ; ---------------------------------------------------------------------------
@@ -35,12 +51,10 @@
   "at_namespace"
   "at_rendermode"
   "at_preservewhitespace"
-  "at_addTagHelper"
-  "at_removeTagHelper"
-  "at_tagHelperPrefix"
+  "at_addtaghelper"
+  "at_removetaghelper"
+  "at_taghelperprefix"
   "at_block"
-  "at_at_escape"
-  "at_colon_transition"
   "at_section"
   "at_lock"
   "at_if"
@@ -52,7 +66,6 @@
   "at_try"
   "at_implicit"
   "at_explicit"
-  "at_await"
 ] @keyword
 
 (razor_rendermode) @constant

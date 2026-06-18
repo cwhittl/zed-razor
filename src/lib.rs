@@ -95,7 +95,7 @@ impl RazorExtension {
         }
     }
 
-    fn roslyn_command(&mut self, worktree: &zed::Worktree) -> Result<zed::Command> {
+    fn roslyn_command(&mut self, language_server_id: &zed::LanguageServerId, worktree: &zed::Worktree) -> Result<zed::Command> {
         let binary_settings = LspSettings::for_worktree(ROSLYN_ID, worktree)
             .ok()
             .and_then(|s| s.binary);
@@ -116,10 +116,8 @@ impl RazorExtension {
             }
         }
 
-        let server_id = zed::LanguageServerId::new(ROSLYN_ID);
-
         zed::set_language_server_installation_status(
-            &server_id,
+            language_server_id,
             &zed::LanguageServerInstallationStatus::CheckingForUpdate,
         );
 
@@ -133,7 +131,7 @@ impl RazorExtension {
 
         if !already_installed {
             zed::set_language_server_installation_status(
-                &server_id,
+                language_server_id,
                 &zed::LanguageServerInstallationStatus::Downloading,
             );
 
@@ -273,7 +271,7 @@ impl zed::Extension for RazorExtension {
         worktree: &zed::Worktree,
     ) -> Result<zed::Command> {
         match language_server_id.as_ref() {
-            ROSLYN_ID => self.roslyn_command(worktree),
+            ROSLYN_ID => self.roslyn_command(language_server_id, worktree),
             CSHARP_LS_ID => Self::csharp_ls_command(worktree),
             other => Err(format!("unknown language server: {other}")),
         }

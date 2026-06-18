@@ -1,6 +1,8 @@
 ; Nodes that increase indentation for their body
 [
   (element)
+  (script_element)
+  (style_element)
   (block)
   (razor_block)
   (razor_if)
