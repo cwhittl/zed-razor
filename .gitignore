@@ -2,3 +2,4 @@
 Cargo.lock
 /grammars
 extension.wasm
+.DS_Store
